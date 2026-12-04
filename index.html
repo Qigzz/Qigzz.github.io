@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohamady Mohamed</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100,400;100,600;112,800;125,900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  personal website: confident young researcher, warm but precise
+   IDEA   a Marsa Matrouh coastline: Mediterranean water, limestone sand, the red of a conference lanyard
+   PICTURE the portrait set in a tall Mediterranean arch over layered SVG waves, with a drifting data-point field
+   COLOUR deep sea #053a44 ground, turquoise #2fc4c0, sand #f2e7d4, lanyard red #e5352b as the one accent
+   TYPE   Archivo expanded 900 for display, Archivo for text
+   LAYOUT laptop: name block left, arch portrait right inside one sea band; phone: name, portrait, figures */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7ef,#06161a);
+--ink:light-dark(#0d2226,#eaf2f0);
+--soft:light-dark(#4a5f62,#9fb5b3);
+--sea:#053a44;--sea2:#0a5260;--turq:#2fc4c0;
+--sand:light-dark(#f2e7d4,#10282d);
+--card:light-dark(#ffffff,#0c2328);
+--line:light-dark(#e3d8c4,#1d3a40);
+--red:#e5352b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+h1,h2,h3{font-stretch:125%;line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4.2vw,48px);font-weight:900;margin-bottom:14px}
+h3{font-size:19px;font-weight:800;font-stretch:112%}
+p{margin:0 0 14px}
+.lede{color:var(--soft);max-width:62ch;font-size:17px;margin-bottom:36px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--sea) 92%,transparent);backdrop-filter:blur(10px);color:#eaf6f4;padding:12px max(5vw,16px)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.mark{font-weight:900;font-stretch:125%;text-decoration:none;font-size:17px;margin-right:auto;display:flex;align-items:center;gap:10px}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--red)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:8px 12px;border-radius:99px;font-size:15px;opacity:.85}
+.links a:hover,.links a:focus-visible{opacity:1;background:#ffffff1a;outline:none}
+
+/* hero */
+.hero{background:var(--sea);color:#eef8f6;position:relative;overflow:hidden;padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,4vw,64px);align-items:end;position:relative;z-index:2}
+.hero .txt{padding-bottom:clamp(80px,10vw,150px)}
+.badge{display:inline-flex;align-items:center;gap:10px;background:#ffffff14;border:1px solid #ffffff2a;padding:7px 14px;border-radius:99px;font-size:14px;margin-bottom:26px}
+.badge b{width:8px;height:8px;border-radius:50%;background:var(--turq);box-shadow:0 0 0 4px #2fc4c033}
+.hero h1{font-size:clamp(46px,7.6vw,104px);font-weight:900;margin-bottom:22px}
+.hero h1 span{display:block;color:var(--turq)}
+.hero .sub{font-size:clamp(17px,1.6vw,20px);max-width:34ch;color:#cfe5e2;margin-bottom:30px}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:99px;font-weight:600;text-decoration:none;border:1.5px solid #ffffff55;transition:transform .2s}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover,.btn:focus-visible{transform:translateY(-2px);outline:none}
+.arch{position:relative;justify-self:center;width:min(100%,430px);aspect-ratio:4/5.2}
+.arch .frame{position:absolute;inset:0;border-radius:999px 999px 0 0;overflow:hidden;background:linear-gradient(#8fd6d6,#2a8f98);border:8px solid #f2e7d4}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.arch .ring{position:absolute;inset:-22px -22px 0;border:1.5px dashed #2fc4c066;border-radius:999px 999px 0 0;border-bottom:0}
+.tag{position:absolute;left:-18px;bottom:22%;background:#fff;color:#0d2226;border-radius:16px;padding:12px 16px;box-shadow:0 10px 30px #0004;font-size:14px;line-height:1.3;max-width:210px}
+.tag strong{display:block;font-size:22px;font-stretch:125%;font-weight:900;color:var(--red)}
+.waves{position:absolute;left:0;right:0;bottom:0;height:150px;z-index:3;pointer-events:none}
+#dots{position:absolute;inset:0;z-index:1;opacity:.55}
+
+/* figures */
+.figs{background:var(--sand)}
+.figs .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(12em,1fr));gap:0}
+.fig1{padding:22px 22px 22px 0;border-right:1px solid var(--line)}
+.fig1:last-child{border-right:0}
+.fig1 b{display:block;font-size:clamp(34px,4vw,48px);font-weight:900;font-stretch:125%;line-height:1;color:var(--sea2);margin-bottom:8px;white-space:nowrap}
+:root[data-theme=dark] .fig1 b{color:var(--turq)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fig1 b{color:var(--turq)}}
+.fig1 span{font-size:15px;color:var(--soft)}
+.figs .band{padding-block:28px}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.quote{background:var(--sea);color:#eef8f6;border-radius:28px;padding:clamp(26px,3vw,40px);align-self:start}
+.quote p{font-size:clamp(20px,2vw,25px);line-height:1.35;font-weight:600;font-stretch:112%}
+.quote small{color:#9fd3cf;font-size:14px}
+.likes{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.likes span{background:var(--sand);border:1px solid var(--line);border-radius:99px;padding:6px 14px;font-size:14px}
+
+/* projects */
+.projects{background:var(--sand)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pj{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+.pj:hover{transform:translateY(-4px);box-shadow:0 18px 40px #05384420}
+.pj .ic{width:52px;height:52px;border-radius:14px;background:var(--sea);display:grid;place-items:center}
+.pj .ic svg{width:30px;height:30px}
+.pj .role{font-size:14px;color:var(--soft)}
+.pj p{font-size:15px;color:var(--soft);margin:0}
+.pj .res{margin-top:auto;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.meter{font-size:13px}
+.meter div{display:flex;justify-content:space-between;gap:8px}
+.meter .bar{height:8px;border-radius:9px;background:color-mix(in srgb,var(--turq) 22%,transparent);margin-top:5px;overflow:hidden}
+.meter .bar i{display:block;height:100%;background:var(--turq);border-radius:9px}
+.chip{display:inline-block;align-self:start;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:5px 12px;border-radius:99px}
+.pj.lead{grid-column:span 2;background:var(--sea);color:#eef8f6;border-color:var(--sea)}
+.pj.lead p,.pj.lead .role{color:#cfe5e2}
+.pj.lead .ic{background:var(--turq)}
+.pj.lead h3{font-size:clamp(22px,2.4vw,30px)}
+
+/* awards */
+.aw{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px)}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:68px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:28px;padding:12px 0;position:relative}
+.tl .yr{font-weight:800;font-stretch:125%;color:var(--sea2);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+:root[data-theme=dark] .tl .yr{color:var(--turq)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .tl .yr{color:var(--turq)}}
+.tl li::before{content:"";position:absolute;left:63px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2.5px solid var(--turq)}
+.tl li.hi::before{background:var(--red);border-color:var(--red)}
+.tl b{display:block;font-size:16px}
+.tl span{font-size:15px;color:var(--soft)}
+.scholar{background:linear-gradient(160deg,var(--sea),var(--sea2));color:#eef8f6;border-radius:28px;padding:clamp(26px,3vw,40px);align-self:start;position:relative;overflow:hidden}
+.scholar h3{font-size:clamp(24px,2.6vw,32px);font-stretch:125%;margin:16px 0 12px}
+.scholar p{color:#cfe5e2;font-size:15px}
+.scholar svg{position:absolute;right:-30px;bottom:-30px;width:180px;opacity:.18}
+
+/* experience + skills */
+.xp{background:var(--sand)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.row{padding:18px 0;border-top:1px solid var(--line)}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row h3{font-size:17px;margin-bottom:4px}
+.row p{font-size:15px;color:var(--soft);margin:0}
+.sk{margin-bottom:22px}
+.sk h3{font-size:15px;font-stretch:100%;color:var(--soft);font-weight:600;margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px;font-size:15px;font-weight:600}
+.lang{display:grid;gap:12px}
+.lang .meter{font-size:15px}
+
+/* edu */
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.ed{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.ed .when{font-size:14px;color:var(--soft);white-space:nowrap}
+.ed h3{margin:8px 0 6px}
+.ed p{font-size:15px;color:var(--soft);margin:0}
+.ed b{color:var(--ink)}
+.ed.now{background:var(--red);border-color:var(--red);color:#fff}
+.ed.now p,.ed.now .when,.ed.now b{color:#ffe9e7}
+
+/* contact */
+footer{background:var(--sea);color:#eef8f6;position:relative;overflow:hidden}
+footer h2{font-size:clamp(36px,6vw,76px)}
+footer .wrap{position:relative;z-index:2}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:34px 0 46px}
+.cl a{display:flex;flex-direction:column;gap:4px;padding:20px 22px;border-radius:20px;background:#ffffff10;border:1px solid #ffffff22;text-decoration:none;transition:background .2s}
+.cl a:hover,.cl a:focus-visible{background:#ffffff22;outline:none}
+.cl small{color:#9fd3cf;font-size:14px}
+.cl strong{font-size:16px;overflow-wrap:anywhere}
+.foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:14px;color:#9fd3cf;border-top:1px solid #ffffff22;padding-top:22px}
+
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.edu{grid-template-columns:minmax(0,1fr)}
+.aw,.about .wrap,.two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:700px){
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.hero .txt{padding-bottom:0}
+.arch{width:min(82%,340px);margin-bottom:20px}
+.tag{left:-10px}
+.links{display:none}
+.grid{grid-template-columns:minmax(0,1fr)}
+.pj.lead{grid-column:auto}
+.cl{grid-template-columns:minmax(0,1fr)}
+.fig1{border-right:0;border-bottom:1px solid var(--line);padding:16px 0}
+.fig1:last-child{border-bottom:0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#dots{display:none}.btn,.pj{transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="mark" href="#top"><i></i>Mohamady Mohamed</a>
+  <div class="links">
+    <a href="#about">About</a><a href="#research">Research</a><a href="#awards">Awards</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+</div></nav>
+
+<header class="hero band" id="top">
+  <canvas id="dots" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="txt">
+      <div class="badge"><b></b>Computer Science at AUC · Tomorrow’s Leaders Scholar</div>
+      <h1>Mohamady <span>Mohamed</span></h1>
+      <p class="sub">Egyptian student and researcher building AI and data tools for real problems, from Alzheimer’s detection to clean water.</p>
+      <div class="btns">
+        <a class="btn main" href="#research">See my research</a>
+        <a class="btn" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <div class="arch">
+      <div class="ring"></div>
+      <div class="frame"><img src="photo.png" alt="Portrait of Mohamady Mohamed in a navy blazer, smiling, by the sea"></div>
+      <div class="tag"><strong>2nd in Egypt</strong>ISEF Egypt, AI model for Alzheimer’s</div>
+    </div>
+  </div>
+  <svg class="waves" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 70 C 240 20 420 120 720 70 S 1200 20 1440 64 V150 H0Z" fill="#0a5260" opacity=".7"/>
+    <path d="M0 100 C 300 60 520 140 820 98 S 1260 70 1440 104 V150 H0Z" fill="#2fc4c0" opacity=".35"/>
+    <path d="M0 126 C 260 104 560 150 860 124 S 1260 108 1440 128 V150 H0Z" fill="var(--sand)"/>
+  </svg>
+</header>
+
+<section class="figs"><div class="band"><div class="wrap">
+  <div class="fig1"><b>95.47%</b><span>Thanaweya Amma, top ~1% nationwide</span></div>
+  <div class="fig1"><b>3.9 / 4</b><span>GPA, Kafr Elsheikh STEM High School</span></div>
+  <div class="fig1"><b>790</b><span>SAT Math (1320 overall)</span></div>
+  <div class="fig1"><b>100</b><span>TOEFL iBT, CEFR C1</span></div>
+</div></div></section>
+
+<section class="about band" id="about"><div class="wrap">
+  <div>
+    <h2>Curious about how things work, and how to make them better</h2>
+    <p>I’m an Egyptian student studying Computer Science at The American University in Cairo on a full scholarship from the Tomorrow’s Leaders program. My path started at STEM high school, where I learned to be persistent, patient and resilient, and to lead teams through projects that combined research with building real things.</p>
+    <p>I spent three years in the Digital Egyptian Cubs Initiative learning data analysis, then used that skill to study every past ISEF project and give my team an edge. Outside class I write personal programming projects, study chess and train at the gym.</p>
+    <div class="likes"><span>Mathematics</span><span>Data analysis</span><span>Artificial intelligence</span><span>Cybersecurity</span><span>Public speaking</span><span>Chess</span></div>
+  </div>
+  <div class="quote">
+    <p>“Failure is not the enemy of success; it is a building block. When I fail, I assess, learn, then apply. I care not only about learning, but about how I learn.”</p>
+    <small>From my biography</small>
+  </div>
+</div></section>
+
+<section class="projects band" id="research"><div class="wrap">
+  <h2>Research and engineering projects</h2>
+  <p class="lede">Team-led projects from AI in healthcare to sustainable water, air and energy systems, each built, tested and measured.</p>
+  <div class="grid" id="pjs"></div>
+</div></section>
+
+<section class="band" id="awards"><div class="wrap aw">
+  <div>
+    <h2>Awards and recognition</h2>
+    <p class="lede">National rankings, competitions and selective programs since 2020.</p>
+    <div class="scholar">
+      <span class="chip">Fully funded scholarship</span>
+      <h3>Tomorrow’s Leaders Undergraduate Scholar</h3>
+      <p>Sponsored by the U.S. Department of State through the Middle East Partnership Initiative (MEPI), covering my Computer Science degree at AUC.</p>
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M50 5l12 27 29 3-22 20 7 29-26-15-26 15 7-29L9 35l29-3z" fill="#fff"/></svg>
+    </div>
+  </div>
+  <ul class="tl" id="tl"></ul>
+</div></section>
+
+<section class="xp band" id="experience"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>Experience and leadership</h2>
+      <div id="xp"></div>
+    </div>
+    <div>
+      <h2>Skills</h2>
+      <div id="sk"></div>
+      <div class="sk"><h3>Languages</h3><div class="lang" id="lang"></div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="education"><div class="wrap">
+  <h2>Education</h2>
+  <p class="lede">From a specialised STEM curriculum to a Computer Science degree.</p>
+  <div class="edu">
+    <div class="ed now"><span class="when">Now</span><h3>The American University in Cairo</h3><p>Bachelor’s in Computer Science, on the fully funded Tomorrow’s Leaders scholarship.</p></div>
+    <div class="ed"><span class="when">Sep 2025 – Jun 2026</span><h3>Matrouh Official Language School</h3><p>Thanaweya Amma, Marsa Matrouh. Final grade <b>95.47%</b>. Physics 60/60, Maths 59/60, English 59/60.</p></div>
+    <div class="ed"><span class="when">Sep 2023 – Jun 2025</span><h3>Kafr Elsheikh STEM High School</h3><p>Grades 10–11, GPA <b>3.9/4.0</b>. Research, engineering design, AI and data analysis through project-based capstones.</p></div>
+  </div>
+</div></section>
+
+<footer class="band" id="contact">
+  <div class="wrap">
+    <h2>Let’s build something useful</h2>
+    <p style="color:#cfe5e2;max-width:56ch;font-size:17px">Open to research collaborations, internships and projects in AI, data and cybersecurity.</p>
+    <div class="cl">
+      <a href="mailto:madyytchannel@gmail.com"><small>Email</small><strong>madyytchannel@gmail.com</strong></a>
+      <a href="https://www.linkedin.com/in/mohamady-mohamed-1792b1340" target="_blank" rel="noopener"><small>LinkedIn</small><strong>mohamady-mohamed</strong></a>
+      <a href="https://www.youtube.com/channel/UCM53DTAKmMVUglHeVyQGuAw" target="_blank" rel="noopener"><small>YouTube</small><strong>Python lessons and more</strong></a>
+    </div>
+    <div class="foot"><span>© 2026 Mohamady Mohamed</span><span>Marsa Matrouh · Cairo, Egypt</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const I={
+brain:'<path d="M12 4a4 4 0 0 0-4 4 4 4 0 0 0-2 7 4 4 0 0 0 6 5V4zm0 0a4 4 0 0 1 4 4 4 4 0 0 1 2 7 4 4 0 0 1-6 5" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/><circle cx="9" cy="11" r="1" fill="#fff"/><circle cx="15" cy="13" r="1" fill="#fff"/>',
+drop:'<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M9 15a3 3 0 0 0 3 3" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round"/>',
+air:'<path d="M3 8h11a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+earth:'<circle cx="12" cy="12" r="8" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16" fill="none" stroke="#fff" stroke-width="1.4"/>',
+dam:'<path d="M4 19h16M6 19V8l4-3v14M10 9h10M10 13h10" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>',
+sun:'<circle cx="12" cy="12" r="4" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'};
+const svg=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+I[k]+'</svg>';
+const meter=(l,a,b,u)=>{const pct=Math.round((1-b/a)*100);return '<div class="meter"><div><span>'+l+'</span><b>'+a+' → '+b+' '+u+'</b></div><div class="bar" title="'+pct+'% lower"><i style="width:'+(100-pct)+'%"></i></div></div>'};
+const P=[
+{k:'brain',lead:1,t:'AI model for Alzheimer’s disease',r:'Lead Researcher · ISEF Egypt (ISEF affiliated)',d:'Built an AI model on ADNI global research data and partnered with a hospital to test it on real patient cases.',res:'<span class="chip">2nd place, ISEF Egypt</span>'},
+{k:'drop',t:'7-stage automated water filter',r:'Team Leader · KFS STEM capstone',d:'Portable, low-cost and sustainable filter that cleans water through seven automated stages.',res:meter('Dissolved solids (TDS)',1184,286,'ppm')+meter('Turbidity',250,5,'NTU')},
+{k:'air',t:'Recycled multistage air filter',r:'Designer · Air quality research',d:'Eco-friendly filtration from recycled rice husk, with an ESP-32 and MQ135 sensor detecting SO₂ and logging to MySQL.',res:'<span class="role">Validated through controlled pollutant-reduction experiments</span>'},
+{k:'earth',t:'Earth’s climate story',r:'NASA Space Apps Challenge',d:'A research website that walks visitors through Earth’s climate history, from before humans to today.',res:'<span class="role">Web · research · data storytelling</span>'},
+{k:'dam',t:'Concrete dam prototype',r:'Team Leader · KFS STEM capstone',d:'Built a concrete dam, solved its leakage problems, analysed flow rates and proposed sustainable water and energy uses.',res:'<span class="role">Flow analysis · structural testing</span>'},
+{k:'sun',t:'Solar thermoelectric generator',r:'Team Leader · KFS STEM capstone',d:'Solar TEG prototypes with a parabolic heat collector, amplified to exceed the design goal.',res:'<span class="chip">0.8 W output</span>'}];
+document.getElementById('pjs').innerHTML=P.map(p=>'<article class="pj'+(p.lead?' lead':'')+'"><div class="ic">'+svg(p.k)+'</div><span class="role">'+p.r+'</span><h3>'+p.t+'</h3><p>'+p.d+'</p><div class="res">'+p.res+'</div></article>').join('');
+
+const A=[
+['2026','Tomorrow’s Leaders Scholarship','Fully funded by the U.S. Department of State (MEPI)',1],
+['2026','Top ~1% of Thanaweya Amma','Final grade 95.47% nationwide',0],
+['2025','ISEF Egypt finalist, 2nd place','AI model for Alzheimer’s disease',1],
+['2025','20th Undergraduate Research Forum','Proceedings, 1st International Edition (UGRF)',0],
+['2025','1st place, Abakera competition','School general-knowledge competition',0],
+['2023–25','1st place, DECI','Data analyst, Digital Egyptian Cubs Initiative, Matrouh, three years running',0],
+['2023','Top 2%, STEM entrance exam','Egypt National STEM School exam; 12% acceptance rate',0],
+['2023','Education First award','Full educational trip for excelling students',0],
+['2020','Egyptian Olympiad in Informatics','Selected at 13 among the top 60 national coders',0]];
+document.getElementById('tl').innerHTML=A.map(a=>'<li'+(a[3]?' class="hi"':'')+'><span class="yr">'+a[0]+'</span><div><b>'+a[1]+'</b><span>'+a[2]+'</span></div></li>').join('');
+
+const X=[
+['Data Analyst · Private client','Analysed three years of a local business’s sales, found trends, built a yearly reporting system and advised on strategy. Paid project.'],
+['Python Peer Instructor · YouTube','Created and taught an intro Python course, livestreamed and recorded the lessons for classmates.'],
+['STEM Helpers · Online mentor','Counselled 800+ STEM newcomers on academics and English-taught subjects.'],
+['School research groups · Lead','Guided peers in eco-friendly solutions to Egypt’s air pollution; credited toward GPA.'],
+['Institute of Nanoscience, Kafr Elsheikh University','Nanotechnology training and research into its applications.']];
+document.getElementById('xp').innerHTML=X.map(x=>'<div class="row"><h3>'+x[0]+'</h3><p>'+x[1]+'</p></div>').join('');
+
+const S=[
+['Programming and data',['Python','Pandas','NumPy','Matplotlib','Kaggle','MySQL','ESP-32']],
+['AI and research',['Machine learning','Research methods','Academic writing','Data analysis']],
+['Leadership',['Team coordination','Mentoring','Public speaking','Entrepreneurship']]];
+document.getElementById('sk').innerHTML=S.map(s=>'<div class="sk"><h3>'+s[0]+'</h3><div class="pills">'+s[1].map(v=>'<span>'+v+'</span>').join('')+'</div></div>').join('');
+document.getElementById('lang').innerHTML=[['Arabic','Native',100],['English','C1',85],['French','A2',35]].map(l=>'<div class="meter"><div><span>'+l[0]+'</span><b>'+l[1]+'</b></div><div class="bar"><i style="width:'+l[2]+'%"></i></div></div>').join('');
+
+/* drifting data-point field in the hero */
+const c=document.getElementById('dots'),x=c.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W=0,H=0,pts=[];let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;
+const size=()=>{const r=c.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;c.width=W*d;c.height=H*d;c.style.width=W+'px';c.style.height=H+'px';x.setTransform(d,0,0,d,0,0);const n=Math.round(W*H/16000);pts=Array.from({length:n},()=>({x:rnd()*W,y:rnd()*H,vx:(rnd()-.5)*.25,vy:(rnd()-.5)*.25}))};
+const frame=()=>{x.clearRect(0,0,W,H);for(const p of pts){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1}
+for(let i=0;i<pts.length;i++){for(let j=i+1;j<pts.length;j++){const a=pts[i],b=pts[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<120){x.strokeStyle='rgba(47,196,192,'+(.35*(1-d/120))+')';x.lineWidth=1;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}}
+x.fillStyle='rgba(47,196,192,.8)';x.beginPath();x.arc(pts[i].x,pts[i].y,1.8,0,7);x.fill()}
+if(!reduce)requestAnimationFrame(frame)};
+const ro=new ResizeObserver(()=>{size();if(reduce)frame()});ro.observe(c.parentElement);size();frame();
+}
+</script>
+</body>
+</html>
